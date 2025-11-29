@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خريطة مشاريع العين السخنة</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    
+    <div id="sidebar" class="open">
+        <div class="sidebar-header">
+            <h2 id="logo-text">🏝️ Ain Sokhna</h2>
+            </div>
+        
+        <div id="projects-list">
+            </div>
+    </div>
+    
+    <button id="sidebar-toggle-btn" onclick="toggleSidebar()">
+        <i class="fa fa-times"></i> 
+    </button> 
+
+    <div id="map"></div>
+
+    <div id="project-detail-panel">
+        <h3 id="panel-title"></h3>
+        <p id="panel-location"></p>
+        <p id="panel-description"></p>
+        <button onclick="hideDetailPanel()">إغلاق</button>
+    </div>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    
+    <script src="main.js"></script>
+
+</body>
+</html>

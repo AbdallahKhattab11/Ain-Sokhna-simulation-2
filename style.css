@@ -1,0 +1,166 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    direction: rtl;
+    background-color: #f4f4f4; /* خلفية خفيفة */
+}
+
+/* ------------------ الشريط الجانبي (Sidebar) ------------------ */
+
+#sidebar {
+    width: 300px;
+    background-color: oklch(27.8% 0.033 256.848);
+    border-left: 1px solid #ddd;
+    overflow-y: auto;
+    box-shadow: -4px 0 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease-in-out; /* تغيير transition property */
+    z-index: 1000;
+    padding-bottom: 20px;
+    /* تثبيت الشريط في اليمين */
+    position: absolute; 
+    top: 0;
+    right: 0; 
+    height: 100%;
+    transform: translateX(0); /* الحالة الافتراضية (مفتوح) */
+}
+
+#sidebar.closed {
+    /* لإخفاء الشريط الجانبي عن طريق تحريكه بالكامل إلى اليمين */
+    transform: translateX(300px); 
+}
+
+/* زر القائمة العائم (تم تعديل خصائصه ليصبح مستقلاً) */
+#sidebar-toggle-btn {
+    position: absolute;
+    top: 15px;
+    /* يتم تثبيته على حافة الـ Side Bar عندما يكون مفتوحاً */
+    right: 315px; 
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 1.1em;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: right 0.3s ease-in-out, background-color 0.2s; /* إضافة transition للـ right */
+    z-index: 1001; /* أعلى من الـ Sidebar */
+}
+
+#sidebar-toggle-btn:hover {
+    background-color: #0056b3;
+}
+
+/* حالة الزر عندما يكون الـ Side Bar مغلقاً */
+#sidebar.closed + #sidebar-toggle-btn {
+    right: 15px; /* يتحرك إلى الزاوية العليا اليمين */
+}
+
+/* ------------------ رأس الشريط الجانبي (Logo) ------------------ */
+
+.sidebar-header {
+    background-color: #007bff; /* لون جذاب لرأس الشريط */
+    color: white;
+    padding: 15px;
+    text-align: center;
+    position: sticky; /* لجعل رأس الشريط ثابت أثناء التمرير */
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+#logo-text {
+    margin: 0;
+    font-size: 1.6em;
+    font-weight: bold;
+}
+
+/* ------------------ قائمة المشاريع (Cards) ------------------ */
+
+#projects-list {
+    padding: 15px;
+}
+
+.project-item {
+    background-color: #f0f8ff; /* خلفية لطيفة كـ Card */
+    border: 1px solid #cee0f0;
+    padding: 15px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+
+.project-item:hover {
+    background-color: #e6f2ff;
+    transform: translateY(-2px); /* تأثير رفع بسيط عند المرور */
+}
+
+.project-item h3 {
+    margin: 0 0 5px 0;
+    color: #0056b3;
+    font-size: 1.2em;
+}
+
+.project-item p {
+    margin: 0;
+    color: #4a4a4a;
+    font-size: 0.9em;
+}
+
+
+/* ------------------ الخريطة ولوحة التفاصيل ------------------ */
+
+#map {
+    flex-grow: 1;
+    height: 100%;
+}
+
+#project-detail-panel {
+    position: absolute;
+    top: 20px;
+    /* يتم تحديد موقعه هنا ليتناسب مع إغلاق/فتح الشريط الجانبي */
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 2000; /* أعلى من الـ Sidebar */
+    max-width: 350px;
+    display: none;
+    border: 1px solid #ddd;
+    text-align: right;
+}
+
+#project-detail-panel h3 {
+    margin-top: 0;
+    color: #333;
+    font-size: 1.2em;
+}
+
+#project-detail-panel p {
+    margin-bottom: 8px;
+    color: #555;
+    line-height: 1.5;
+}
+
+#project-detail-panel button {
+    background-color: #dc3545; /* لون مختلف لزر الإغلاق */
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    float: left;
+}
+
+#project-detail-panel button:hover {
+    background-color: #c82333;
+}
